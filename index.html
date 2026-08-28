@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CÔNG TÁC BDSC TỔ MÁY S1 — TIỂU TU 2026 | PVPGB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-green: #009D48;
+      --color-navy: #364185;
+      --color-red: #D0342C;
+      --color-yellow: #F5A623;
+      --bg-page: #F4F6F9;
+      --card-bg: #FFFFFF;
+      --text-main: #1A1F36;
+      --text-muted: #6B7280;
+      --border-subtle: #E5E7EB;
+      --danger-bg-subtle: #FEF2F2;
+      --danger-border: #FCA5A5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Barlow', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* CARD STYLING */
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      padding: 16px;
+    }
+
+    /* ① HEADER */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 180px;
+    }
+    .logo-slot {
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .logo-slot img {
+      height: 44px;
+      max-width: 140px;
+      object-fit: contain;
+    }
+    .logo-slot img:not([src]), .logo-slot img[src=""] {
+      display: none;
+    }
+    .logo-fallback-badge {
+      background: var(--color-navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-center {
+      text-align: center;
+      flex: 1;
+    }
+    .header-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-navy);
+      letter-spacing: -0.3px;
+      text-transform: uppercase;
+    }
+    .header-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .date-badge {
+      background: var(--color-navy);
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 4px rgba(54, 65, 133, 0.2);
+    }
+
+    /* ② KPI ROW */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      position: relative;
+    }
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .kpi-number-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 8px 0 4px 0;
+    }
+    .kpi-number {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .kpi-subtext {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .kpi-card.green .kpi-number { color: var(--color-green); }
+    .kpi-card.navy .kpi-number { color: var(--color-navy); }
+    .kpi-card.red .kpi-number { color: var(--color-red); }
+    .kpi-card.yellow .kpi-number { color: var(--color-yellow); }
+
+    /* ③ MỐC TIẾN ĐỘ TỔ MÁY */
+    .milestone-section {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 16px 20px;
+    }
+    .milestone-section.alert-time {
+      background: var(--danger-bg-subtle);
+      border-color: var(--danger-border);
+    }
+    .milestone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .milestone-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .timeline-bar-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .timeline-points {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+    }
+    .timeline-point {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-navy);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--color-navy);
+    }
+    .timeline-dot.active {
+      background: var(--color-green);
+      box-shadow: 0 0 0 3px var(--color-green);
+      transform: scale(1.2);
+    }
+    .timeline-dot.target {
+      background: var(--color-red);
+      box-shadow: 0 0 0 2px var(--color-red);
+    }
+    .point-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .point-date {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .timeline-track {
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 4px;
+      position: relative;
+      margin: -24px 10px 14px 10px;
+      z-index: 1;
+    }
+    .timeline-fill {
+      height: 100%;
+      background: var(--color-navy);
+      border-radius: 4px;
+    }
+    .countdown-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+    .countdown-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .countdown-number {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--color-navy);
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+    .countdown-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .comparison-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .comp-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .comp-progress-bar {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+    .comp-progress-fill {
+      height: 100%;
+    }
+
+    /* SCREEN 1 TOP GRID (④ DONUTS + ⑤ HOTSPOTS + ⑥ UNIT CHART) */
+    .screen-top-grid {
+      display: grid;
+      grid-template-columns: 320px 1.4fr 1fr;
+      gap: 16px;
+    }
+
+    /* ④ VÒNG TIẾN ĐỘ */
+    .donuts-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .donut-main-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+    }
+    .donut-svg-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+    }
+    .donut-text-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .donut-main-pct {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--color-green);
+      line-height: 1;
+    }
+    .donut-main-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .donut-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .donut-mini-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F8FAFC;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+    .mini-donut-svg {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .mini-donut-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .mini-donut-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-donut-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-navy);
+    }
+
+    /* ⑤ ĐIỂM NÓNG & RỦI RO */
+    .hotspots-card {
+      background: #FFFDFD;
+      border-color: #FED7D7;
+      display: flex;
+      flex-direction: column;
+    }
+    .hotspots-card .section-title {
+      color: var(--color-red);
+    }
+    .hotspots-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .hotspot-item {
+      background: #FFFFFF;
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--color-red);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hotspot-item.unplanned {
+      border-right: 3px solid var(--color-navy);
+    }
+    .hotspot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .hotspot-wo {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-navy);
+      background: #EEF2FF;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .hotspot-system {
+      font-size: 11px;
+      font-weight: 700;
+      color: #991B1B;
+      background: #FEE2E2;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .hotspot-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .hotspot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .hotspot-content-line {
+      font-size: 12px;
+      color: #4B5563;
+      font-style: italic;
+    }
+    .hotspot-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hotspot-bar {
+      flex: 1;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .hotspot-bar-fill {
+      height: 100%;
+      background: var(--color-red);
+    }
+    .hotspot-pct {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-red);
+      width: 32px;
+      text-align: right;
+    }
+
+    /* ⑥ PHÂN BỔ THEO ĐƠN VỊ THỰC HIỆN */
+    .unit-chart-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .unit-bars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .unit-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .unit-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .unit-name {
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .unit-badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: #334155;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .unit-pct-text {
+      font-weight: 800;
+      color: var(--color-navy);
+    }
+    .unit-track {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .unit-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* ⑦ BẢNG CHI TIẾT HẠNG MỤC */
+    .table-section {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+    }
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      background: #E2E8F0;
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: var(--color-navy);
+      color: #FFFFFF;
+      border-color: var(--color-navy);
+    }
+    .search-input {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      min-width: 220px;
+    }
+    .table-scroll-wrap {
+      max-height: 420px;
+      overflow-y: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background: #F8FAFC;
+      color: #475569;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 2px solid #E2E8F0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+    tr:hover td {
+      background: #F8FAFC;
+    }
+    tr.is-100 td {
+      background: #F0FDF4;
+    }
+    .badge-wo {
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--color-navy);
+      background: #EEF2FF;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .badge-unplanned {
+      border: 1px solid var(--color-navy);
+      color: var(--color-navy);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-left: 4px;
+    }
+    .progress-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 110px;
+    }
+    .progress-bar-sm {
+      flex: 1;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill-sm {
+      height: 100%;
+    }
+
+    /* ⑧ KẾ HOẠCH NGÀY KẾ TIẾP */
+    .plan-section {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+    }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .plan-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .plan-num {
+      background: var(--color-navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .plan-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    /* ⑨ FOOTER */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .footer-eval {
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1;
+    }
+    .footer-unit {
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-left: 16px;
+      white-space: nowrap;
+    }
+
+    /* PRINT STYLES (A4 Landscape) */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .container {
+        max-width: 100%;
+        gap: 8px;
+      }
+      .table-scroll-wrap {
+        max-height: none;
+      }
+      .hotspots-list {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ① HEADER -->
+    <header class="header-bar">
+      <div class="header-left">
+        <div class="logo-slot">
+          <img src="logo-pvpgb.png" alt="PVPGB" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+          <div id="logo-fallback" class="logo-fallback-badge" style="display:none;">PVPGB</div>
+        </div>
+      </div>
+      <div class="header-center">
+        <h1 class="header-title">CÔNG TÁC BDSC TỔ MÁY S1 — TIỂU TU 2026</h1>
+        <div class="header-subtitle">Nhà máy Nhiệt điện Sông Hậu 1</div>
+      </div>
+      <div class="header-right">
+        <div class="date-badge">NGÀY 27/08/2026</div>
+      </div>
+    </header>
+
+    <!-- ② DẢI KPI (5 THẺ) -->
+    <section class="kpi-row">
+      <div class="kpi-card green">
+        <div class="kpi-label">Tổng tiến độ BDSC Tổ máy</div>
+        <div class="kpi-number-row">
+          <span class="kpi-number">75%</span>
+        </div>
+        <div class="kpi-subtext">Hoàn thành: 12/35 hạng mục (34%)</div>
+      </div>
+
+      <div class="kpi-card navy">
+        <div class="kpi-label">Trong kế hoạch đã/đang làm</div>
+        <div class="kpi-number-row">
+          <span class="kpi-number">26</span>
+          <span class="kpi-subtext">/35</span>
+        </div>
+        <div class="kpi-subtext">Chiếm 74% tổng khối lượng</div>
+      </div>
+
+      <div class="kpi-card navy">
+        <div class="kpi-label">Phát sinh ngoài kế hoạch</div>
+        <div class="kpi-number-row">
+          <span class="kpi-number">9</span>
+          <span class="kpi-subtext">hạng mục</span>
+        </div>
+        <div class="kpi-subtext">Chiếm 26% tổng khối lượng</div>
+      </div>
+
+      <div class="kpi-card green">
+        <div class="kpi-label">Hoàn thành 100% trong ngày</div>
+        <div class="kpi-number-row">
+          <span class="kpi-number">12</span>
+          <span class="kpi-subtext">hạng mục</span>
+        </div>
+        <div class="kpi-subtext">Đã nghiệm thu và đóng WO</div>
+      </div>
+
+      <div class="kpi-card red">
+        <div class="kpi-label">Hạng mục cần chú ý (&lt; 50%)</div>
+        <div class="kpi-number-row">
+          <span class="kpi-number">9</span>
+          <span class="kpi-subtext">hạng mục</span>
+        </div>
+        <div class="kpi-subtext">Nằm trên đường găng tiến độ</div>
+      </div>
+    </section>
+
+    <!-- ③ MỐC TIẾN ĐỘ TỔ MÁY -->
+    <section class="milestone-section ">
+      <div class="milestone-header">
+        <div class="section-title">
+          <span>⏱️ MỐC TIẾN ĐỘ TỔ MÁY & ĐẾM NGƯỢC TRẢ KHẢ DỤNG</span>
+        </div>
+        
+      </div>
+
+      <div class="milestone-content">
+        <!-- Timeline ngang -->
+        <div class="timeline-bar-wrapper">
+          <div class="timeline-points">
+            <div class="timeline-point">
+              <div class="timeline-dot"></div>
+              <div class="point-label">Ngày ngừng tổ máy</div>
+              <div class="point-date">20/08/2026</div>
+            </div>
+            <div class="timeline-point">
+              <div class="timeline-dot active"></div>
+              <div class="point-label">Hôm nay (Báo cáo)</div>
+              <div class="point-date">27/08/2026</div>
+            </div>
+            <div class="timeline-point">
+              <div class="timeline-dot target"></div>
+              <div class="point-label">Mốc trả khả dụng dự kiến</div>
+              <div class="point-date">01/09/2026 (00h01)</div>
+            </div>
+          </div>
+          <div class="timeline-track">
+            <div class="timeline-fill" style="width: 62%"></div>
+          </div>
+        </div>
+
+        <!-- Đếm ngược -->
+        <div class="countdown-card">
+          <div class="countdown-title">Đếm ngược trả khả dụng</div>
+          <div class="countdown-number">CÒN 5 NGÀY</div>
+          <div class="countdown-sub">Mốc cam kết: 01/09/2026 | KH: 03/09/2026</div>
+        </div>
+
+        <!-- So sánh % thời gian vs % khối lượng -->
+        <div class="comparison-card">
+          <div class="comp-row">
+            <span>Thời gian đã trôi:</span>
+            <span style="color:var(--color-navy)">8/13 ngày (62%)</span>
+          </div>
+          <div class="comp-progress-bar">
+            <div class="comp-progress-fill" style="width: 62%; background: var(--color-navy);"></div>
+          </div>
+
+          <div class="comp-row" style="margin-top: 4px;">
+            <span>Khối lượng hoàn thành:</span>
+            <span style="color:var(--color-green)">75% (12/35)</span>
+          </div>
+          <div class="comp-progress-bar">
+            <div class="comp-progress-fill" style="width: 75%; background: var(--color-green);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHỐI 1ST SCREEN (④ VÒNG TIẾN ĐỘ + ⑤ ĐIỂM NÓNG + ⑥ PHÂN BỔ ĐƠN VỊ) -->
+    <div class="screen-top-grid">
+      <!-- ④ VÒNG TIẾN ĐỘ -->
+      <div class="card donuts-card">
+        <div class="section-title">📊 VÒNG TIẾN ĐỘ</div>
+        <div class="donut-main-wrapper">
+          <div class="donut-svg-container">
+            <svg viewBox="0 0 36 36" style="width:100%; height:100%; transform: rotate(-90deg);">
+              <path stroke="#E5E7EB" stroke-width="3.6" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path stroke="#009D48" stroke-dasharray="75, 100" stroke-width="3.6" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <div class="donut-text-center">
+              <div class="donut-main-pct">75%</div>
+              <div class="donut-main-lbl">TỔNG THỂ S1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="donut-sub-grid">
+          
+            <div class="donut-mini-item">
+              <div class="mini-donut-svg">
+                <svg viewBox="0 0 36 36" style="width:100%; height:100%; transform: rotate(-90deg);">
+                  <path stroke="#E5E7EB" stroke-width="4" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path stroke="#364185" stroke-dasharray="75, 100" stroke-width="4" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+              </div>
+              <div class="mini-donut-info">
+                <div class="mini-donut-name">Lò hơi</div>
+                <div class="mini-donut-val">75% <span style="font-size:10px; color:#6B7280; font-weight:600;">(7)</span></div>
+              </div>
+            </div>
+          
+            <div class="donut-mini-item">
+              <div class="mini-donut-svg">
+                <svg viewBox="0 0 36 36" style="width:100%; height:100%; transform: rotate(-90deg);">
+                  <path stroke="#E5E7EB" stroke-width="4" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path stroke="#364185" stroke-dasharray="68, 100" stroke-width="4" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+              </div>
+              <div class="mini-donut-info">
+                <div class="mini-donut-name">Tuabin - MP</div>
+                <div class="mini-donut-val">68% <span style="font-size:10px; color:#6B7280; font-weight:600;">(6)</span></div>
+              </div>
+            </div>
+          
+            <div class="donut-mini-item">
+              <div class="mini-donut-svg">
+                <svg viewBox="0 0 36 36" style="width:100%; height:100%; transform: rotate(-90deg);">
+                  <path stroke="#E5E7EB" stroke-width="4" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path stroke="#364185" stroke-dasharray="74, 100" stroke-width="4" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+              </div>
+              <div class="mini-donut-info">
+                <div class="mini-donut-name">FGD & ESP</div>
+                <div class="mini-donut-val">74% <span style="font-size:10px; color:#6B7280; font-weight:600;">(7)</span></div>
+              </div>
+            </div>
+          
+            <div class="donut-mini-item">
+              <div class="mini-donut-svg">
+                <svg viewBox="0 0 36 36" style="width:100%; height:100%; transform: rotate(-90deg);">
+                  <path stroke="#E5E7EB" stroke-width="4" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path stroke="#364185" stroke-dasharray="79, 100" stroke-width="4" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+              </div>
+              <div class="mini-donut-info">
+                <div class="mini-donut-name">Điện & C&I</div>
+                <div class="mini-donut-val">79% <span style="font-size:10px; color:#6B7280; font-weight:600;">(7)</span></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- ⑤ ĐIỂM NÓNG & RỦI RO -->
+      <div class="card hotspots-card">
+        <div class="section-title">
+          <span>🔥 ĐIỂM NÓNG & RỦI RO KỸ THUẬT (10)</span>
+        </div>
+        <div class="hotspots-list">
+          
+              <div class="hotspot-item ">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-FGD-301</span>
+                  <span class="hotspot-system">FGD</span>
+                </div>
+                <div class="hotspot-title">Đại tu phục hồi bơm tuần hoàn FGD số 1 (P1LAC30AP001)</div>
+                <div class="hotspot-content-line">"Tháo buồng bơm phát hiện mòn rỗ cánh bơm, chờ đắp ceramic bảo vệ"</div>
+                <div class="hotspot-meta">
+                  <span>PX.BDSC • P1LAC30AP001</span>
+                  
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 20%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">20%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-TB-220</span>
+                  <span class="hotspot-system">Tuabin - máy phát</span>
+                </div>
+                <div class="hotspot-title">Sửa chữa van bypass cao áp HP Bypass bị passing nhiệt</div>
+                <div class="hotspot-content-line">"Tháo cụm ty van HP Bypass, phát hiện rãnh xói mòn sâu 1.8mm"</div>
+                <div class="hotspot-meta">
+                  <span>Nhà thầu PTSC • P1LBA10AA001</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 25%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">25%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-TB-205</span>
+                  <span class="hotspot-system">Tuabin - máy phát</span>
+                </div>
+                <div class="hotspot-title">Xử lý rò rỉ dầu gối trục số 2 tuabin cao trung áp</div>
+                <div class="hotspot-content-line">"Tháo nắp gối trục số 2, thay thế vòng phớt dầu labyrinth bị mòn"</div>
+                <div class="hotspot-meta">
+                  <span>Nhà thầu PTSC • P1MAJ20</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 30%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">30%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-BT-508</span>
+                  <span class="hotspot-system">Băng tải than</span>
+                </div>
+                <div class="hotspot-title">Xử lý kẹt không đóng mở được tấm chặn phễu than tháp chuyển tiếp TT1</div>
+                <div class="hotspot-content-line">"Tháo ben thủy lực bị cong ty ben, đang nắn ép thủy lực gia công"</div>
+                <div class="hotspot-meta">
+                  <span>PX.NL • P0BTC30</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 30%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">30%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-LH-122</span>
+                  <span class="hotspot-system">Lò hơi</span>
+                </div>
+                <div class="hotspot-title">Xử lý xì hở đệm mặt bích van xả đáy lò hơi P1BAA10AA001</div>
+                <div class="hotspot-content-line">"Phát hiện xì mòn bề mặt côn làm kín, đang doa phục hồi"</div>
+                <div class="hotspot-meta">
+                  <span>PX.BDSC • P1BAA10AA001</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 35%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">35%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-CI-809</span>
+                  <span class="hotspot-system">C&I</span>
+                </div>
+                <div class="hotspot-title">Khắc phục sự cố trôi điểm zero cảm biến lưu lượng gió buồng đốt</div>
+                <div class="hotspot-content-line">"Phát hiện nghẹt đường ống lấy áp pitot tube, đang thổi rửa thông tắc"</div>
+                <div class="hotspot-meta">
+                  <span>PX.BDSC • P1CFL20</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 35%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">35%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-LH-115</span>
+                  <span class="hotspot-system">Lò hơi</span>
+                </div>
+                <div class="hotspot-title">Sửa chữa hiện tượng nứt mối hàn ống góp cấp nước bao hơi</div>
+                <div class="hotspot-content-line">"Phát hiện vết nứt nhiệt 45mm, đang vát mép gia nhiệt hàn lại"</div>
+                <div class="hotspot-meta">
+                  <span>Nhà thầu PTSC • P1HAD10BR001</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 40%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">40%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-EL-709</span>
+                  <span class="hotspot-system">Điện</span>
+                </div>
+                <div class="hotspot-title">Thay thế cáp động lực động cơ quạt gió sơ cấp PAF-A bị phóng điện cục bộ</div>
+                <div class="hotspot-content-line">"Đã kéo 65m cáp ngầm 6.6kV mới, đang làm đầu cáp co nhiệt"</div>
+                <div class="hotspot-meta">
+                  <span>PX.BDSC • P1HLB10</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 40%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">40%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-FGD-312</span>
+                  <span class="hotspot-system">FGD</span>
+                </div>
+                <div class="hotspot-title">Xử lý bục thủng đường ống hồi nước khử bọt tháp FGD</div>
+                <div class="hotspot-content-line">"Phát hiện bục thủng do axit mài mòn, đang cắt ghép đoạn ống FRP"</div>
+                <div class="hotspot-meta">
+                  <span>PX.BDSC • P1LAD20</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 45%; background: #D0342C"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #D0342C">45%</span>
+                </div>
+              </div>
+            
+              <div class="hotspot-item unplanned">
+                <div class="hotspot-head">
+                  <span class="hotspot-wo">WO 2026-NH-608</span>
+                  <span class="hotspot-system">Nước - hóa</span>
+                </div>
+                <div class="hotspot-title">Xử lý rò rỉ hóa chất bơm định lượng châm Hydrazine lò hơi</div>
+                <div class="hotspot-content-line">"Thay màng bơm định lượng Teflon, siết lại fitting đường hút/đẩy"</div>
+                <div class="hotspot-meta">
+                  <span>PX.BDSC • P1GHB10AP002</span>
+                  <span style="color:#364185; font-weight:800;">Ngoài KH</span>
+                </div>
+                <div class="hotspot-bar-wrap">
+                  <div class="hotspot-bar">
+                    <div class="hotspot-bar-fill" style="width: 50%; background: #F5A623"></div>
+                  </div>
+                  <span class="hotspot-pct" style="color: #F5A623">50%</span>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+
+      <!-- ⑥ PHÂN BỔ THEO ĐƠN VỊ THỰC HIỆN -->
+      <div class="card unit-chart-card">
+        <div class="section-title">🏢 PHÂN BỔ THEO ĐƠN VỊ THỰC HIỆN</div>
+        <div class="unit-bars-list">
+          
+            <div class="unit-bar-item">
+              <div class="unit-bar-header">
+                <span class="unit-name">
+                  Nhà thầu PTSC <span class="unit-badge">3 CV</span>
+                </span>
+                <span class="unit-pct-text">32%</span>
+              </div>
+              <div class="unit-track">
+                <div class="unit-fill" style="width: 32%; background: #D0342C;"></div>
+              </div>
+            </div>
+          
+            <div class="unit-bar-item">
+              <div class="unit-bar-header">
+                <span class="unit-name">
+                  PX.NL <span class="unit-badge">3 CV</span>
+                </span>
+                <span class="unit-pct-text">72%</span>
+              </div>
+              <div class="unit-track">
+                <div class="unit-fill" style="width: 72%; background: #364185;"></div>
+              </div>
+            </div>
+          
+            <div class="unit-bar-item">
+              <div class="unit-bar-header">
+                <span class="unit-name">
+                  PX.BDSC <span class="unit-badge">24 CV</span>
+                </span>
+                <span class="unit-pct-text">77%</span>
+              </div>
+              <div class="unit-track">
+                <div class="unit-fill" style="width: 77%; background: #364185;"></div>
+              </div>
+            </div>
+          
+            <div class="unit-bar-item">
+              <div class="unit-bar-header">
+                <span class="unit-name">
+                  P.KTATMT <span class="unit-badge">2 CV</span>
+                </span>
+                <span class="unit-pct-text">90%</span>
+              </div>
+              <div class="unit-track">
+                <div class="unit-fill" style="width: 90%; background: #364185;"></div>
+              </div>
+            </div>
+          
+            <div class="unit-bar-item">
+              <div class="unit-bar-header">
+                <span class="unit-name">
+                  PX.VH <span class="unit-badge">3 CV</span>
+                </span>
+                <span class="unit-pct-text">95%</span>
+              </div>
+              <div class="unit-track">
+                <div class="unit-fill" style="width: 95%; background: #364185;"></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑦ BẢNG CHI TIẾT HẠNG MỤC -->
+    <section class="table-section">
+      <div class="table-controls">
+        <div class="section-title">📋 CHI TIẾT HẠNG MỤC BDSC (35)</div>
+        <div class="tab-btn-group" id="filterTabs">
+          <button class="tab-btn active" onclick="filterTable('all', this)">Tất cả (35)</button>
+          <button class="tab-btn" onclick="filterTable('Trong KH', this)">Trong KH (26)</button>
+          <button class="tab-btn" onclick="filterTable('Ngoài KH', this)">Ngoài KH (9)</button>
+          <button class="tab-btn" onclick="filterTable('PX.BDSC', this)">PX.BDSC</button>
+          <button class="tab-btn" onclick="filterTable('Nhà thầu PTSC', this)">PTSC</button>
+          <button class="tab-btn" onclick="filterTable('Lò hơi', this)">Lò hơi</button>
+          <button class="tab-btn" onclick="filterTable('Tuabin - máy phát', this)">Tuabin</button>
+          <button class="tab-btn" onclick="filterTable('FGD', this)">FGD</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm WO, thiết bị, mô tả..." onkeyup="searchTable()">
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table id="maintenanceTable">
+          <thead>
+            <tr>
+              <th style="width: 140px;">WO / Mã CV</th>
+              <th>Hạng mục công việc</th>
+              <th style="width: 130px;">Hệ thống</th>
+              <th style="width: 130px;">Đơn vị</th>
+              <th>Nội dung thực hiện trong ngày</th>
+              <th style="width: 140px;">Tiến độ</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Lò hơi">
+                <td>
+                  <span class="badge-wo">WO 2026-LH-101</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra, siêu âm chiều dày ống sinh hơi & quá nhiệt buồng lửa</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HAA10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Lò hơi</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Hoàn thành siêu âm 240 điểm, biên bản NDT đạt yêu cầu kỹ thuật</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.VH" data-system="Lò hơi">
+                <td>
+                  <span class="badge-wo">WO 2026-LH-104</span>
+                  
+                </td>
+                <td>
+                  <strong>Vệ sinh công nghiệp buồng đốt và phễu xỉ đáy lò</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HBA20</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Lò hơi</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.VH</span></td>
+                <td>Đã hoàn thành xả tro xỉ, vệ sinh sạch bề mặt buồng đốt</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Lò hơi">
+                <td>
+                  <span class="badge-wo">WO 2026-LH-109</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng cụm vòi đốt than bột số 1 & 2 và cánh gió cấp 2</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HFB10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Lò hơi</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Đã thay thế ống lót gốm chống mòn vòi phun than tầng 1-2</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:85%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      85%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="Nhà thầu PTSC" data-system="Lò hơi">
+                <td>
+                  <span class="badge-wo">WO 2026-LH-115</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Sửa chữa hiện tượng nứt mối hàn ống góp cấp nước bao hơi</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HAD10BR001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Lò hơi</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">Nhà thầu PTSC</span></td>
+                <td>Phát hiện vết nứt nhiệt 45mm, đang vát mép gia nhiệt hàn lại</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:40%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      40%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Lò hơi">
+                <td>
+                  <span class="badge-wo">WO 2026-LH-118</span>
+                  
+                </td>
+                <td>
+                  <strong>Căn chỉnh khe hở làm kín bộ sấy không khí APH-A/B</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HHA10AA101</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Lò hơi</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Căn chỉnh seal hướng trục APH-A đạt 1.2mm, đang làm APH-B</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:75%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      75%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="PX.BDSC" data-system="Lò hơi">
+                <td>
+                  <span class="badge-wo">WO 2026-LH-122</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Xử lý xì hở đệm mặt bích van xả đáy lò hơi P1BAA10AA001</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1BAA10AA001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Lò hơi</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Phát hiện xì mòn bề mặt côn làm kín, đang doa phục hồi</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:35%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      35%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Lò hơi">
+                <td>
+                  <span class="badge-wo">WO 2026-LH-127</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng quạt khói IDF-A (P1HLA10AN001) và kiểm tra gối đỡ</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HLA10AN001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Lò hơi</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Thay mỡ bôi trơn, kiểm tra độ đồng tâm trục quạt đạt 0.04mm</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:90%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      90%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Tuabin - máy phát">
+                <td>
+                  <span class="badge-wo">WO 2026-TB-201</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra bảo dưỡng van hơi chính MSV-1/2 và van điều khiển CV</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1MAA10AA001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Tuabin - máy phát</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Đã tháo kiểm tra ty van MSV-1, bề mặt ty van bóng phẳng tốt</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:70%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      70%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="Nhà thầu PTSC" data-system="Tuabin - máy phát">
+                <td>
+                  <span class="badge-wo">WO 2026-TB-205</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Xử lý rò rỉ dầu gối trục số 2 tuabin cao trung áp</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1MAJ20</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Tuabin - máy phát</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">Nhà thầu PTSC</span></td>
+                <td>Tháo nắp gối trục số 2, thay thế vòng phớt dầu labyrinth bị mòn</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:30%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      30%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Tuabin - máy phát">
+                <td>
+                  <span class="badge-wo">WO 2026-TB-208</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng hệ thống dầu điều khiển DEH và bồn dầu thủy lực</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1MAX10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Tuabin - máy phát</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Thay thế lõi lọc áp lực cao 5 micron, kiểm tra độ axit dầu</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:80%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      80%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Tuabin - máy phát">
+                <td>
+                  <span class="badge-wo">WO 2026-TB-212</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra tình trạng chổi than, vành góp kích từ máy phát S1</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1MKF10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Tuabin - máy phát</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Vệ sinh bề mặt vành góp, thay 8 thanh chổi than mòn giới hạn</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Tuabin - máy phát">
+                <td>
+                  <span class="badge-wo">WO 2026-TB-216</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng bơm nước ngưng CEP-A (P1LCE10AP001)</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1LCE10AP001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Tuabin - máy phát</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Bảo dưỡng hoàn thiện cụm cơ khí, chạy thử đơn động không tải đạt</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="Nhà thầu PTSC" data-system="Tuabin - máy phát">
+                <td>
+                  <span class="badge-wo">WO 2026-TB-220</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Sửa chữa van bypass cao áp HP Bypass bị passing nhiệt</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1LBA10AA001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Tuabin - máy phát</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">Nhà thầu PTSC</span></td>
+                <td>Tháo cụm ty van HP Bypass, phát hiện rãnh xói mòn sâu 1.8mm</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:25%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      25%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="FGD">
+                <td>
+                  <span class="badge-wo">WO 2026-FGD-301</span>
+                  
+                </td>
+                <td>
+                  <strong>Đại tu phục hồi bơm tuần hoàn FGD số 1 (P1LAC30AP001)</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1LAC30AP001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">FGD</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Tháo buồng bơm phát hiện mòn rỗ cánh bơm, chờ đắp ceramic bảo vệ</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:20%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      20%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.VH" data-system="FGD">
+                <td>
+                  <span class="badge-wo">WO 2026-FGD-304</span>
+                  
+                </td>
+                <td>
+                  <strong>Vệ sinh giàn vòi phun khử lưu huỳnh tháp hấp thụ FGD</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1KKS30</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">FGD</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.VH</span></td>
+                <td>Thông tắc 128 vòi phun tầng 1, 2, 3 tháp hấp thụ lưu huỳnh</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:85%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      85%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="FGD">
+                <td>
+                  <span class="badge-wo">WO 2026-FGD-308</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra bảo dưỡng cụm máy khuấy cạnh đáy tháp FGD-A/B</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1LAC10AN001</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">FGD</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Kiểm tra gối trục, thay seal cơ khí máy khuấy FGD-A đạt yêu cầu</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="PX.BDSC" data-system="FGD">
+                <td>
+                  <span class="badge-wo">WO 2026-FGD-312</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Xử lý bục thủng đường ống hồi nước khử bọt tháp FGD</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1LAD20</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">FGD</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Phát hiện bục thủng do axit mài mòn, đang cắt ghép đoạn ống FRP</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:45%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      45%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="ESP">
+                <td>
+                  <span class="badge-wo">WO 2026-ESP-401</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra, nắn chỉnh cực phóng cực lắng trường 1 & 2 ESP-S1</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HNA10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">ESP</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Nắn thẳng 14 thanh cực phóng bị cong vênh, kiểm tra khe hở 200mm</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:80%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      80%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="ESP">
+                <td>
+                  <span class="badge-wo">WO 2026-ESP-405</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng hệ thống búa gõ tro cực phóng, cực lắng ESP</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HNB20</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">ESP</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Thay thế 12 khớp nối mềm búa gõ tro, tra mỡ các gối đỡ trục gõ</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="ESP">
+                <td>
+                  <span class="badge-wo">WO 2026-ESP-409</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra cách điện biến áp chỉnh lưu cao áp TR1..TR8 ESP</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HNC10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">ESP</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Đo điện trở cách điện cuộn cao áp > 2000 MΩ, lấy mẫu dầu phân tích</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:90%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      90%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.NL" data-system="Băng tải than">
+                <td>
+                  <span class="badge-wo">WO 2026-BT-501</span>
+                  
+                </td>
+                <td>
+                  <strong>Dán ép lưu hóa nhiệt đầu mối nối băng tải than C1A</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P0BTA10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Băng tải than</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.NL</span></td>
+                <td>Hoàn thành lưu hóa nhiệt mối nối dài 1.4m, chạy thử tải êm</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.NL" data-system="Băng tải than">
+                <td>
+                  <span class="badge-wo">WO 2026-BT-504</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng con lăn đỡ, gối chặn trôi băng chuyền C2B</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P0BTB20</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Băng tải than</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.NL</span></td>
+                <td>Thay 34 con lăn đệm cao su giảm chấn khu vực phễu đổ than</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:85%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      85%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="PX.NL" data-system="Băng tải than">
+                <td>
+                  <span class="badge-wo">WO 2026-BT-508</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Xử lý kẹt không đóng mở được tấm chặn phễu than tháp chuyển tiếp TT1</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P0BTC30</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Băng tải than</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.NL</span></td>
+                <td>Tháo ben thủy lực bị cong ty ben, đang nắn ép thủy lực gia công</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:30%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      30%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.VH" data-system="Nước - hóa">
+                <td>
+                  <span class="badge-wo">WO 2026-NH-601</span>
+                  
+                </td>
+                <td>
+                  <strong>Tẩy rửa hóa chất màng thẩm thấu ngược RO số 1 hệ thống nước khử khoáng</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P0GHC10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Nước - hóa</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.VH</span></td>
+                <td>CIP màng RO bằng dung dịch axit citric & kiềm, lưu lượng phục hồi 98%</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Nước - hóa">
+                <td>
+                  <span class="badge-wo">WO 2026-NH-604</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng định kỳ bơm cấp nước cao áp P1HTD10AM005</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HTD10AM005</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Nước - hóa</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Thay thế cụm làm kín mechanical seal bơm, căn chỉnh trục</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:70%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      70%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="PX.BDSC" data-system="Nước - hóa">
+                <td>
+                  <span class="badge-wo">WO 2026-NH-608</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Xử lý rò rỉ hóa chất bơm định lượng châm Hydrazine lò hơi</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1GHB10AP002</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Nước - hóa</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Thay màng bơm định lượng Teflon, siết lại fitting đường hút/đẩy</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:50%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      50%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="P.KTATMT" data-system="Điện">
+                <td>
+                  <span class="badge-wo">WO 2026-EL-701</span>
+                  
+                </td>
+                <td>
+                  <strong>Thí nghiệm định kỳ máy biến áp chính GSUT-T1 500kV</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1BAT10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Điện</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">P.KTATMT</span></td>
+                <td>Thử nghiệm tổn hao không tải, điện áp đánh thủng dầu cách điện > 65kV</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Điện">
+                <td>
+                  <span class="badge-wo">WO 2026-EL-705</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng tủ máy cắt 6.6kV thanh cái 1A và rơ-le bảo vệ kỹ thuật số</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1BBA10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Điện</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Bảo dưỡng tiếp điểm động tĩnh 12 máy cắt 6.6kV, bơm mỡ dẫn điện</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:90%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      90%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="PX.BDSC" data-system="Điện">
+                <td>
+                  <span class="badge-wo">WO 2026-EL-709</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Thay thế cáp động lực động cơ quạt gió sơ cấp PAF-A bị phóng điện cục bộ</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1HLB10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Điện</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Đã kéo 65m cáp ngầm 6.6kV mới, đang làm đầu cáp co nhiệt</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:40%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      40%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="Điện">
+                <td>
+                  <span class="badge-wo">WO 2026-EL-712</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra hệ thống ắc quy 220VDC và bộ nghịch lưu UPS khối S1</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1BTM10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">Điện</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Đo nội trở 108 bình ắc quy, kiểm tra điện áp nạp thả nổi đạt chuẩn</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="PX.BDSC" data-system="C&I">
+                <td>
+                  <span class="badge-wo">WO 2026-CI-801</span>
+                  
+                </td>
+                <td>
+                  <strong>Hiệu chuẩn 72 cảm biến áp suất & chênh áp hệ thống hơi nước lò - tuabin</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1CPR10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">C&I</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Hiệu chuẩn 60/72 transmitter áp suất, sai số đo lường < 0.1%</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:85%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      85%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="C&I">
+                <td>
+                  <span class="badge-wo">WO 2026-CI-805</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm tra vòng lặp điều khiển hệ thống bảo vệ tuabin ETS và DCS Ovation</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1CJF10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">C&I</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Test trip giả lập tín hiệu tốc độ, áp suất dầu bôi trơn nhả trip chuẩn</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Ngoài KH" data-unit="PX.BDSC" data-system="C&I">
+                <td>
+                  <span class="badge-wo">WO 2026-CI-809</span>
+                  <span class="badge-unplanned">Ngoài KH</span>
+                </td>
+                <td>
+                  <strong>Khắc phục sự cố trôi điểm zero cảm biến lưu lượng gió buồng đốt</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P1CFL20</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">C&I</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Phát hiện nghẹt đường ống lấy áp pitot tube, đang thổi rửa thông tắc</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:35%; background: #D0342C;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D0342C;">
+                      35%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="is-100" data-classification="Trong KH" data-unit="PX.BDSC" data-system="BOP/Chung">
+                <td>
+                  <span class="badge-wo">WO 2026-BOP-901</span>
+                  
+                </td>
+                <td>
+                  <strong>Bảo dưỡng trạm máy nén khí cấp khí điều khiển PAC-1/2</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P0CGA10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">BOP/Chung</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">PX.BDSC</span></td>
+                <td>Thay lọc gió, lọc tách dầu máy nén PAC-1, áp suất bình tích 7.8 bar</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:100%; background: #009D48;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #009D48;">
+                      ✓ 100%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+              <tr class="" data-classification="Trong KH" data-unit="P.KTATMT" data-system="BOP/Chung">
+                <td>
+                  <span class="badge-wo">WO 2026-BOP-905</span>
+                  
+                </td>
+                <td>
+                  <strong>Kiểm định an toàn hệ thống van xả áp và bình áp lực nhà máy</strong>
+                  <span style="display:block; font-size:11px; color:#6B7280; font-family:monospace;">P0KTA10</span>
+                </td>
+                <td><span style="font-weight:600; color:#334155;">BOP/Chung</span></td>
+                <td><span style="font-weight:600; color:var(--color-navy);">P.KTATMT</span></td>
+                <td>Kiểm định 16/20 bình áp lực, dán tem kiểm định hợp quy</td>
+                <td>
+                  <div class="progress-cell">
+                    <div class="progress-bar-sm">
+                      <div class="progress-fill-sm" style="width:80%; background: #F5A623;"></div>
+                    </div>
+                    <span style="font-weight:800; font-size:12px; color: #D97706;">
+                      80%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ⑧ KẾ HOẠCH NGÀY KẾ TIẾP -->
+    <section class="plan-section">
+      <div class="section-title">🎯 KẾ HOẠCH CÔNG TÁC NGÀY TIẾP THEO (28/08/2026)</div>
+      <div class="plan-grid">
+        
+          <div class="plan-item">
+            <div class="plan-num">1</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-FGD-301]</strong>
+              Gia công phủ ceramic chống mòn cánh bơm tuần hoàn P1LAC30AP001 và lắp ráp
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(FGD)</span>
+            </div>
+          </div>
+        
+          <div class="plan-item">
+            <div class="plan-num">2</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-LH-115]</strong>
+              Hàn phục hồi đường ống góp bao hơi P1HAD10BR001 và tiến hành kiểm tra NDT (RT)
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(Lò hơi)</span>
+            </div>
+          </div>
+        
+          <div class="plan-item">
+            <div class="plan-num">3</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-TB-220]</strong>
+              Mài rà đế van bypass cao áp HP Bypass P1LBA10AA001 và ép thử kín thủy lực
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(Tuabin - máy phát)</span>
+            </div>
+          </div>
+        
+          <div class="plan-item">
+            <div class="plan-num">4</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-TB-205]</strong>
+              Lắp ráp phớt chặn dầu gối trục số 2 tuabin và cân chỉnh khe hở làm kín
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(Tuabin - máy phát)</span>
+            </div>
+          </div>
+        
+          <div class="plan-item">
+            <div class="plan-num">5</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-EL-709]</strong>
+              Đấu nối đầu cáp co nhiệt 6.6kV quạt PAF-A và thử nghiệm phóng điện cao thế
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(Điện)</span>
+            </div>
+          </div>
+        
+          <div class="plan-item">
+            <div class="plan-num">6</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-CI-801]</strong>
+              Hoàn thành hiệu chuẩn 12 transmitter áp suất còn lại và bàn giao cho PX.VH
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(C&I)</span>
+            </div>
+          </div>
+        
+          <div class="plan-item">
+            <div class="plan-num">7</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-BT-508]</strong>
+              Lắp ráp ty ben thủy lực tấm chặn phễu than TT1 và thử nghiệm nâng hạ tự động
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(Băng tải than)</span>
+            </div>
+          </div>
+        
+          <div class="plan-item">
+            <div class="plan-num">8</div>
+            <div class="plan-text">
+              <strong style="color:var(--color-navy); margin-right:4px;">[WO 2026-LH-118]</strong>
+              Căn chỉnh khe hở làm kín hướng trục và hướng kính bộ sấy không khí APH-B
+              <span style="font-size:11px; color:#64748B; margin-left:6px;">(Lò hơi)</span>
+            </div>
+          </div>
+        
+      </div>
+    </section>
+
+    <!-- ⑨ FOOTER -->
+    <footer class="footer-bar">
+      <div class="footer-eval">
+        <strong>Đánh giá chung:</strong> Tiến độ tổng thể cơ bản bám sát đường găng. Cần tập trung tháo gỡ điểm nghẽn tại cụm van bypass cao áp và bơm tuần hoàn FGD P1LAC30AP001 trước ngày 30/08 để đảm bảo mốc thử kín đường nước và trả khả dụng 01/09/2026.
+      </div>
+      <div class="footer-unit">
+        Đơn vị báo cáo: Phân xưởng Bảo dưỡng sửa chữa phối hợp Phòng Kỹ thuật
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function filterTable(filterVal, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const rows = document.querySelectorAll('#maintenanceTable tbody tr');
+      rows.forEach(row => {
+        const cls = row.getAttribute('data-classification');
+        const unit = row.getAttribute('data-unit');
+        const sys = row.getAttribute('data-system');
+
+        if (filterVal === 'all') {
+          row.style.display = '';
+        } else if (filterVal === cls || filterVal === unit || filterVal === sys) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function searchTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const rows = document.querySelectorAll('#maintenanceTable tbody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
